@@ -8,6 +8,7 @@ export default defineConfig({
       include: ['utils/*.js'],
       exclude: ['utils/.internal/**'],
       reporter: ['text', 'lcov'],
+      reportOnFailure: true,
     },
   },
 })
