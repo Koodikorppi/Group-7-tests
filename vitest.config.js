@@ -2,11 +2,11 @@ import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    exclude: [...configDefaults.exclude, 'src/.internal/**'],
+    exclude: [...configDefaults.exclude, 'utils/.internal/**'],
     coverage: {
       provider: 'v8',
-      include: ['src/*.js'],
-      exclude: ['src/.internal/**'],
+      include: ['utils/*.js'],
+      exclude: ['utils/.internal/**'],
       reporter: ['text', 'lcov'],
     },
   },
