@@ -2,4 +2,30 @@
 
 This repository contains the work for the COMP.SE.200 Software Testing course assignment.
 
-The README will be updated with relevant project information, setup instructions, and testing details as the project progresses.
+## Running the tests
+
+The project uses Vitest. You need Node.js 22.12.0 or later and npm installed.
+
+From the repository root, install the dependencies:
+
+```powershell
+npm ci
+```
+
+Run all tests:
+
+```powershell
+npm test
+```
+
+To run tests from a specific file, pass its path after `--`. For example:
+
+```powershell
+npm test -- tests/add.test.js
+```
+
+To run the tests with coverage:
+
+```powershell
+npm run test:coverage
+```
