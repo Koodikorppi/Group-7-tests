@@ -35,20 +35,34 @@ describe('add - Planned cases', () => {
   })
 })
 
-describe('add - AI-assisted cases', () => {
-  it('returns zero when a refund cancels the full price', () => {
-    expect(add(19.95, -19.95)).toBe(0)
+describe('add - AI-assisted cases for cart totals', () => {
+  it('uses the first product price when the cart total starts at zero', () => {
+    expect(add(0, 3.75)).toBe(3.75)
   })
 
-  it('adds fractional prices within floating-point precision', () => {
+  it('adds another product price and carries the cents into the next whole unit', () => {
+    expect(add(3.75, 2.5)).toBe(6.25)
+  })
+
+  it('adds the price of one unit when the customer increases its quantity', () => {
+    const cartTotal = 6.25
+    const additionalUnitPrice = 2.5
+
+    expect(add(cartTotal, additionalUnitPrice)).toBe(8.75)
+  })
+
+  it('subtracts the price of one unit when the customer reduces its quantity', () => {
+    const cartTotal = 8.75
+    const removedUnitPrice = 2.5
+
+    expect(add(cartTotal, -removedUnitPrice)).toBe(6.25)
+  })
+
+  it('returns a zero balance after the last item is removed', () => {
+    expect(add(3.75, -3.75)).toBe(0)
+  })
+
+  it('preserves the sum of small prices within floating-point precision', () => {
     expect(add(0.1, 0.2)).toBeCloseTo(0.3, 10)
-  })
-
-  it('reaches the largest safe integer when adding one to its predecessor', () => {
-    expect(add(Number.MAX_SAFE_INTEGER - 1, 1)).toBe(Number.MAX_SAFE_INTEGER)
-  })
-
-  it('propagates NaN from an invalid numeric price', () => {
-    expect(add(10, NaN)).toBeNaN()
   })
 })

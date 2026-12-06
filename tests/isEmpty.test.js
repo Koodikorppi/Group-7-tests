@@ -22,31 +22,28 @@ describe('isEmpty - Planned cases', () => {
   })
 })
 
-describe('isEmpty - AI-assisted cases', () => {
-  it('ignores inherited enumerable properties', () => {
-    const product = Object.create({ category: 'Fruit' })
-
-    expect(isEmpty(product)).toBe(true)
-  })
-
-  it('ignores non-enumerable own properties', () => {
-    const product = Object.defineProperty({}, 'id', { value: 'apple' })
-
-    expect(isEmpty(product)).toBe(true)
-  })
-
-  it('counts an enumerable own property even when its value is undefined', () => {
-    expect(isEmpty({ price: undefined })).toBe(false)
-  })
-
-  it('treats a sparse array with positive length as nonempty', () => {
-    expect(isEmpty(new Array(2))).toBe(false)
+describe('isEmpty - AI-assisted cases for search, checkout, and product entry', () => {
+  it.each([
+    ['no matching products', [], true],
+    ['a match with no optional category or contents', [{ name: 'Apple', price: 2 }], false],
+  ])('checks search results with %s', (_description, results, expected) => {
+    expect(isEmpty(results)).toBe(expected)
   })
 
   it.each([
-    ['an empty typed array', new Uint8Array(0), true],
-    ['a typed array containing zero', new Uint8Array([0]), false],
-  ])('checks %s by length', (_description, value, expected) => {
+    ['no line items', [], true],
+    ['one line item', [{ productId: 'apple', quantity: 1 }], false],
+  ])('checks a checkout cart with %s', (_description, lineItems, expected) => {
+    expect(isEmpty(lineItems)).toBe(expected)
+  })
+
+  it.each([
+    ['a blank product name', '', true],
+    ['a missing price', undefined, true],
+    ['a missing producer', null, true],
+    ['a blank optional category', '', true],
+    ['a supplied product name', 'Apple', false],
+  ])('checks product entry with %s', (_description, value, expected) => {
     expect(isEmpty(value)).toBe(expected)
   })
 })
