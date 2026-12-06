@@ -29,3 +29,6 @@ To run the tests with coverage:
 ```powershell
 npm run test:coverage
 ```
+
+
+[![Coverage Status](https://coveralls.io/repos/github/Koodikorppi/Group-7-tests/badge.svg?branch=main)](https://coveralls.io/github/Koodikorppi/Group-7-tests?branch=main)
